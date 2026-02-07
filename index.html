@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Rose Day! For Aarya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌹</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+            overscroll-behavior: none;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, sans-serif;
+            background: linear-gradient(135deg, #ffe6f2 0%, #ffd9e8 25%, #ffccdd 50%, #ffbfd1 75%, #ffb3c6 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #c41e3a;
+            touch-action: manipulation;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 900px;
+            width: 100%;
+            z-index: 10;
+            position: relative;
+            padding: 15px;
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(to right, #ff3366, #c41e3a, #ff3366);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: gradientShift 3s ease-in-out infinite alternate;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            margin-bottom: 30px;
+            color: #d63384;
+            font-weight: 500;
+        }
+        
+        .rose-field {
+            position: relative;
+            width: 100%;
+            min-height: 400px;
+            margin: 40px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .rose-bunch {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 5;
+        }
+        
+        @media (max-width: 768px) {
+            .rose-bunch {
+                width: 280px;
+                height: 280px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .rose-bunch {
+                width: 240px;
+                height: 240px;
+            }
+        }
+        
+        .rose-bunch:hover, .rose-bunch:active {
+            transform: scale(1.08);
+        }
+        
+        .rose {
+            position: absolute;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: #ff3366;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+            filter: drop-shadow(0 0 5px rgba(255, 51, 102, 0.3));
+            transition: all 0.3s ease;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .rose.clickable {
+            pointer-events: auto;
+            cursor: pointer;
+        }
+        
+        .center-rose {
+            font-size: clamp(3.5rem, 8vw, 5.5rem);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 15;
+            animation: pulse 2s infinite ease-in-out;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+        
+        /* Position 40+ roses in a beautiful arrangement */
+        .rose-1 { top: 5%; left: 10%; transform: rotate(-20deg); }
+        .rose-2 { top: 3%; left: 30%; transform: rotate(10deg); }
+        .rose-3 { top: 8%; left: 50%; transform: rotate(-5deg); }
+        .rose-4 { top: 5%; left: 70%; transform: rotate(15deg); }
+        .rose-5 { top: 2%; left: 90%; transform: rotate(-10deg); }
+        .rose-6 { top: 20%; left: 5%; transform: rotate(25deg); }
+        .rose-7 { top: 25%; left: 25%; transform: rotate(-15deg); }
+        .rose-8 { top: 30%; left: 45%; transform: rotate(5deg); }
+        .rose-9 { top: 25%; left: 65%; transform: rotate(-25deg); }
+        .rose-10 { top: 20%; left: 85%; transform: rotate(20deg); }
+        .rose-11 { top: 45%; left: 2%; transform: rotate(-10deg); }
+        .rose-12 { top: 50%; left: 20%; transform: rotate(15deg); }
+        .rose-13 { top: 55%; left: 40%; transform: rotate(-5deg); }
+        .rose-14 { top: 50%; left: 60%; transform: rotate(25deg); }
+        .rose-15 { top: 45%; left: 80%; transform: rotate(-20deg); }
+        .rose-16 { top: 70%; left: 5%; transform: rotate(10deg); }
+        .rose-17 { top: 75%; left: 25%; transform: rotate(-15deg); }
+        .rose-18 { top: 80%; left: 45%; transform: rotate(5deg); }
+        .rose-19 { top: 75%; left: 65%; transform: rotate(-25deg); }
+        .rose-20 { top: 70%; left: 85%; transform: rotate(20deg); }
+        .rose-21 { top: 90%; left: 15%; transform: rotate(-10deg); }
+        .rose-22 { top: 95%; left: 35%; transform: rotate(15deg); }
+        .rose-23 { top: 92%; left: 55%; transform: rotate(-5deg); }
+        .rose-24 { top: 95%; left: 75%; transform: rotate(25deg); }
+        .rose-25 { top: 90%; left: 95%; transform: rotate(-20deg); }
+        /* Additional roses for more density */
+        .rose-26 { top: 15%; left: 15%; transform: rotate(30deg); font-size: 1.6rem; }
+        .rose-27 { top: 12%; left: 40%; transform: rotate(-12deg); font-size: 1.7rem; }
+        .rose-28 { top: 35%; left: 10%; transform: rotate(18deg); font-size: 1.5rem; }
+        .rose-29 { top: 40%; left: 35%; transform: rotate(-22deg); font-size: 1.8rem; }
+        .rose-30 { top: 60%; left: 15%; transform: rotate(14deg); font-size: 1.6rem; }
+        .rose-31 { top: 65%; left: 40%; transform: rotate(-18deg); font-size: 1.7rem; }
+        .rose-32 { top: 85%; left: 25%; transform: rotate(22deg); font-size: 1.5rem; }
+        .rose-33 { top: 88%; left: 50%; transform: rotate(-14deg); font-size: 1.8rem; }
+        .rose-34 { top: 10%; left: 80%; transform: rotate(28deg); font-size: 1.6rem; }
+        .rose-35 { top: 38%; left: 75%; transform: rotate(-16deg); font-size: 1.7rem; }
+        .rose-36 { top: 60%; left: 70%; transform: rotate(20deg); font-size: 1.5rem; }
+        .rose-37 { top: 85%; left: 65%; transform: rotate(-24deg); font-size: 1.8rem; }
+        .rose-38 { top: 30%; left: 90%; transform: rotate(12deg); font-size: 1.6rem; }
+        .rose-39 { top: 55%; left: 90%; transform: rotate(-20deg); font-size: 1.7rem; }
+        .rose-40 { top: 80%; left: 95%; transform: rotate(16deg); font-size: 1.5rem; }
+        
+        /* Floating background roses */
+        .bg-rose {
+            position: absolute;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            color: rgba(255, 51, 102, 0.4);
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .heart-balloon {
+            position: fixed;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            color: #ff3366;
+            z-index: 3;
+            animation: float 15s infinite ease-in-out;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            user-select: none;
+            filter: drop-shadow(0 0 8px rgba(255, 51, 102, 0.4));
+            transition: transform 0.3s ease;
+        }
+        
+        .heart-balloon:active {
+            transform: scale(1.2);
+        }
+        
+        .balloon-1 {
+            top: 10%;
+            left: 5%;
+            animation-duration: 18s;
+            animation-delay: 0s;
+        }
+        
+        .balloon-2 {
+            top: 5%;
+            right: 8%;
+            animation-duration: 20s;
+            animation-delay: 2s;
+        }
+        
+        .balloon-3 {
+            bottom: 15%;
+            left: 10%;
+            animation-duration: 22s;
+            animation-delay: 1s;
+        }
+        
+        .balloon-4 {
+            bottom: 10%;
+            right: 5%;
+            animation-duration: 16s;
+            animation-delay: 3s;
+        }
+        
+        .balloon-5 {
+            top: 30%;
+            left: 3%;
+            animation-duration: 19s;
+            animation-delay: 1.5s;
+            font-size: 2.8rem;
+        }
+        
+        .balloon-6 {
+            top: 25%;
+            right: 3%;
+            animation-duration: 21s;
+            animation-delay: 0.5s;
+            font-size: 3rem;
+        }
+        
+        .message-box {
+            display: none;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: clamp(20px, 4vw, 35px);
+            margin-top: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 0 30px rgba(255, 51, 102, 0.2);
+            border: 3px solid #ff99cc;
+            max-width: 700px;
+            width: 90%;
+            animation: fadeIn 0.8s ease;
+            position: relative;
+            z-index: 20;
+            border-top: 1px solid rgba(255, 255, 255, 0.8);
+            border-left: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .message-box h2 {
+            color: #d63384;
+            margin-bottom: 20px;
+            font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+            font-weight: 600;
+        }
+        
+        .message-box p {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        
+        .heart-icons {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            letter-spacing: 12px;
+            color: #ff3366;
+            margin-top: 15px;
+        }
+        
+        .instructions {
+            margin-top: 25px;
+            font-style: italic;
+            color: #d63384;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            background: rgba(255, 255, 255, 0.7);
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 10;
+            position: relative;
+        }
+        
+        footer {
+            margin-top: 30px;
+            color: #d63384;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+            }
+            25% {
+                transform: translateY(-25px) rotate(5deg) translateX(10px);
+            }
+            50% {
+                transform: translateY(-50px) rotate(0deg) translateX(-5px);
+            }
+            75% {
+                transform: translateY(-25px) rotate(-5deg) translateX(5px);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                filter: drop-shadow(0 0 10px rgba(255, 51, 102, 0.5));
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.15);
+                filter: drop-shadow(0 0 20px rgba(255, 51, 102, 0.8));
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                filter: drop-shadow(0 0 10px rgba(255, 51, 102, 0.5));
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        @keyframes gentleMove {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(5px, 5px) rotate(1deg);
+            }
+            50% {
+                transform: translate(-3px, 7px) rotate(-1deg);
+            }
+            75% {
+                transform: translate(7px, -3px) rotate(2deg);
+            }
+        }
+        
+        /* iOS specific optimizations */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                -webkit-font-smoothing: antialiased;
+            }
+            
+            .heart-balloon {
+                animation-duration: 20s; /* Slightly slower on iOS for performance */
+            }
+            
+            .message-box {
+                backdrop-filter: saturate(180%) blur(20px);
+                -webkit-backdrop-filter: saturate(180%) blur(20px);
+                background: rgba(255, 255, 255, 0.88);
+            }
+        }
+        
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(135deg, #2a0a1a 0%, #3a0f24 25%, #4a152e 50%, #5a1a38 75%, #6a1f42 100%);
+                color: #ff6699;
+            }
+            
+            .message-box {
+                background: rgba(30, 15, 25, 0.95);
+                color: #ffccdd;
+            }
+            
+            .message-box p {
+                color: #ffccdd;
+            }
+            
+            .instructions, footer {
+                background: rgba(40, 20, 30, 0.8);
+                color: #ff99bb;
+            }
+        }
+        
+        /* Performance optimization for mobile */
+        @media (max-width: 768px) {
+            .bg-rose, .rose-26, .rose-27, .rose-28, .rose-29, .rose-30, 
+            .rose-31, .rose-32, .rose-33, .rose-34, .rose-35, .rose-36,
+            .rose-37, .rose-38, .rose-39, .rose-40 {
+                animation: none !important;
+                transition: none !important;
+            }
+            
+            .heart-balloon {
+                animation-duration: 25s;
+            }
+        }
+        
+        /* Print styles */
+        @media print {
+            .heart-balloon, .instructions {
+                display: none;
+            }
+            
+            .message-box {
+                display: block !important;
+                box-shadow: none;
+                border: 2px solid #ff3366;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background roses -->
+    <div class="bg-rose" style="top: 5%; left: 2%; font-size: 1.8rem;">🌹</div>
+    <div class="bg-rose" style="top: 12%; right: 3%; font-size: 2rem;">🌹</div>
+    <div class="bg-rose" style="bottom: 8%; left: 4%; font-size: 1.6rem;">🌹</div>
+    <div class="bg-rose" style="bottom: 15%; right: 2%; font-size: 2.1rem;">🌹</div>
+    <div class="bg-rose" style="top: 30%; left: 1%; font-size: 1.9rem;">🌹</div>
+    <div class="bg-rose" style="top: 40%; right: 1%; font-size: 1.7rem;">🌹</div>
+    
+    <!-- Heart balloons -->
+    <div class="heart-balloon balloon-1">❤️</div>
+    <div class="heart-balloon balloon-2">❤️</div>
+    <div class="heart-balloon balloon-3">❤️</div>
+    <div class="heart-balloon balloon-4">❤️</div>
+    <div class="heart-balloon balloon-5">❤️</div>
+    <div class="heart-balloon balloon-6">❤️</div>
+    
+    <div class="container">
+        <h1>Happy Rose Day, Aarya! 🌹</h1>
+        <p class="subtitle">A garden of roses with a special message for you</p>
+        
+        <div class="rose-field">
+            <div class="rose-bunch" id="roseBunch">
+                <!-- 40+ roses in a beautiful arrangement -->
+                <div class="rose rose-1">🌹</div>
+                <div class="rose rose-2">🌹</div>
+                <div class="rose rose-3">🌹</div>
+                <div class="rose rose-4">🌹</div>
+                <div class="rose rose-5">🌹</div>
+                <div class="rose rose-6">🌹</div>
+                <div class="rose rose-7">🌹</div>
+                <div class="rose rose-8">🌹</div>
+                <div class="rose rose-9">🌹</div>
+                <div class="rose rose-10">🌹</div>
+                <div class="rose rose-11">🌹</div>
+                <div class="rose rose-12">🌹</div>
+                <div class="rose rose-13">🌹</div>
+                <div class="rose rose-14">🌹</div>
+                <div class="rose rose-15">🌹</div>
+                <div class="rose rose-16">🌹</div>
+                <div class="rose rose-17">🌹</div>
+                <div class="rose rose-18">🌹</div>
+                <div class="rose rose-19">🌹</div>
+                <div class="rose rose-20">🌹</div>
+                <div class="rose rose-21">🌹</div>
+                <div class="rose rose-22">🌹</div>
+                <div class="rose rose-23">🌹</div>
+                <div class="rose rose-24">🌹</div>
+                <div class="rose rose-25">🌹</div>
+                <div class="rose rose-26">🌹</div>
+                <div class="rose rose-27">🌹</div>
+                <div class="rose rose-28">🌹</div>
+                <div class="rose rose-29">🌹</div>
+                <div class="rose rose-30">🌹</div>
+                <div class="rose rose-31">🌹</div>
+                <div class="rose rose-32">🌹</div>
+                <div class="rose rose-33">🌹</div>
+                <div class="rose rose-34">🌹</div>
+                <div class="rose rose-35">🌹</div>
+                <div class="rose rose-36">🌹</div>
+                <div class="rose rose-37">🌹</div>
+                <div class="rose rose-38">🌹</div>
+                <div class="rose rose-39">🌹</div>
+                <div class="rose rose-40">🌹</div>
+                
+                <!-- The main clickable rose in the center -->
+                <div class="rose center-rose" id="centerRose">🌹</div>
+            </div>
+        </div>
+        
+        <p class="instructions">Tap on the center rose to reveal a special message</p>
+        
+        <div class="message-box" id="messageBox">
+            <h2>For My Dearest Aarya 💖</h2>
+            <p>"I know Aarya that you have lots of dreams to achieve and I promise you I ordered my feelings for you will never come between you and your dreams. May each rose remind you of how special you are and how much your dreams matter."</p>
+            <div class="heart-icons">❤️🫶🏻🫰🏻</div>
+        </div>
+    </div>
+    
+    <footer>
+        Made with <span style="color:#ff3366;"> endless love</span> for Aarya on Rose Day 🌹
+        <br><small>Tap on balloons for a surprise! | Works perfectly on iOS & all devices</small>
+    </footer>
+    
+    <script>
+        // Enhanced for iOS and cross-device compatibility
+        document.addEventListener('DOMContentLoaded', function() {
+            const centerRose = document.getElementById('centerRose');
+            const roseBunch = document.getElementById('roseBunch');
+            const messageBox = document.getElementById('messageBox');
+            const balloons = document.querySelectorAll('.heart-balloon');
+            const roses = document.querySelectorAll('.rose');
+            
+            // Detect if iOS
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            
+            // Add gentle animation to all roses
+            roses.forEach((rose, index) => {
+                // Stagger the animations
+                rose.style.animation = `gentleMove ${8 + index % 5}s infinite ease-in-out`;
+                rose.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Click/tap on center rose to show message
+            centerRose.addEventListener('click', showMessage);
+            centerRose.addEventListener('touchend', function(e) {
+                e.preventDefault(); // Prevent mouse event on iOS
+                showMessage();
+            });
+            
+            // Also allow clicking/tapping anywhere on the rose bunch
+            roseBunch.addEventListener('click', function(event) {
+                if (event.target === roseBunch) {
+                    showMessage();
+                }
+            });
+            
+            // Touch event for mobile
+            roseBunch.addEventListener('touchend', function(e) {
+                if (e.target === roseBunch) {
+                    e.preventDefault();
+                    showMessage();
+                }
+            });
+            
+            // Function to show message with celebration
+            function showMessage() {
+                messageBox.style.display = 'block';
+                
+                // Scroll to message on mobile
+                if (window.innerWidth < 768) {
+                    messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                
+                // Celebration effects
+                for (let i = 0; i < 25; i++) {
+                    setTimeout(() => createFloatingHeart(), i * 100);
+                }
+                
+                // Make all roses pulse
+                roses.forEach(rose => {
+                    rose.style.animation = 'none';
+                    setTimeout(() => {
+                        rose.style.animation = `gentleMove ${8}s infinite ease-in-out`;
+                    }, 2000);
+                });
+            }
+            
+            // Make balloons interactive
+            balloons.forEach(balloon => {
+                // Click event
+                balloon.addEventListener('click', function() {
+                    popBalloon(this);
+                });
+                
+                // Touch event for mobile
+                balloon.addEventListener('touchend', function(e) {
+                    e.preventDefault();
+                    popBalloon(this);
+                });
+            });
+            
+            // Function to pop a balloon
+            function popBalloon(balloon) {
+                // Celebration effect
+                for (let i = 0; i < 10; i++) {
+                    createFloatingHeart(balloon.offsetLeft, balloon.offsetTop);
+                }
+                
+                // Balloon pop animation
+                balloon.style.transition = 'all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                balloon.style.transform = 'translateY(-100vh) rotate(180deg) scale(0.5)';
+                balloon.style.opacity = '0';
+                
+                // Play pop sound (using Web Audio API for iOS compatibility)
+                playPopSound();
+                
+                // Remove balloon after animation
+                setTimeout(() => {
+                    balloon.remove();
+                    // Create a new balloon after delay
+                    setTimeout(createNewBalloon, 2000);
+                }, 1000);
+            }
+            
+            // Function to play pop sound (works on iOS)
+            function playPopSound() {
+                try {
+                    // Create audio context (compatible with iOS)
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) {
+                        const audioCtx = new AudioContext();
+                        const oscillator = audioCtx.createOscillator();
+                        const gainNode = audioCtx.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioCtx.destination);
+                        
+                        oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+                        oscillator.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.2);
+                        
+                        gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                        
+                        oscillator.start(audioCtx.currentTime);
+                        oscillator.stop(audioCtx.currentTime + 0.2);
+                    }
+                } catch (e) {
+                    console.log("Audio not supported in this context");
+                }
+            }
+            
+            // Function to create floating hearts for celebration
+            function createFloatingHeart(x, y) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.fontSize = Math.random() * 25 + 15 + 'px';
+                
+                // Start from specific position or random
+                if (x && y) {
+                    heart.style.left = x + 'px';
+                    heart.style.top = y + 'px';
+                } else {
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                }
+                
+                heart.style.zIndex = '4';
+                heart.style.opacity = '0.9';
+                heart.style.pointerEvents = 'none';
+                heart.style.userSelect = 'none';
+                heart.style.filter = `hue-rotate(${Math.random() * 60}deg)`;
+                
+                document.body.appendChild(heart);
+                
+                // Animate the heart floating up
+                const keyframes = [
+                    { 
+                        transform: `translate(0, 0) rotate(0deg) scale(1)`, 
+                        opacity: 0.9 
+                    },
+                    { 
+                        transform: `translate(${Math.random() * 100 - 50}px, -${Math.random() * 200 + 100}px) rotate(${Math.random() * 360}deg) scale(${Math.random() * 0.5 + 0.8})`, 
+                        opacity: 0.6 
+                    },
+                    { 
+                        transform: `translate(${Math.random() * 100 - 50}px, -${Math.random() * 300 + 200}px) rotate(${Math.random() * 720}deg) scale(${Math.random() * 0.3 + 0.5})`, 
+                        opacity: 0 
+                    }
+                ];
+                
+                const animation = heart.animate(keyframes, {
+                    duration: Math.random() * 2000 + 1500,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Remove heart after animation
+                animation.onfinish = () => {
+                    if (heart.parentNode) {
+                        heart.remove();
+                    }
+                };
+            }
+            
+            // Function to create new balloons
+            function createNewBalloon() {
+                const balloon = document.createElement('div');
+                balloon.innerHTML = '❤️';
+                balloon.className = 'heart-balloon';
+                
+                // Random position class
+                const positions = ['balloon-1', 'balloon-2', 'balloon-3', 'balloon-4', 'balloon-5', 'balloon-6'];
+                const randomPos = positions[Math.floor(Math.random() * positions.length)];
+                balloon.classList.add(randomPos);
+                
+                // Random animation duration
+                const duration = Math.random() * 10 + 15;
+                balloon.style.animationDuration = `${duration}s`;
+                
+                // Make it interactive
+                balloon.addEventListener('click', function() {
+                    popBalloon(this);
+                });
+                
+                balloon.addEventListener('touchend', function(e) {
+                    e.preventDefault();
+                    popBalloon(this);
+                });
+                
+                document.body.appendChild(balloon);
+            }
+            
+            // Add some initial floating hearts
+            setTimeout(() => {
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => createFloatingHeart(), i * 300);
+                }
+            }, 1500);
+            
+            // iOS-specific optimizations
+            if (isIOS) {
+                // Disable some animations for better performance
+                if (window.innerWidth < 768) {
+                    document.querySelectorAll('.bg-rose').forEach(el => {
+                        el.style.display = 'none';
+                    });
+                }
+                
+                // Prevent elastic scrolling on body
+                document.body.addEventListener('touchmove', function(e) {
+                    if (e.target === document.body || e.target === document.documentElement) {
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+            }
+            
+            // Handle resize for responsive behavior
+            window.addEventListener('resize', function() {
+                // Re-center the rose bunch
+                const roseField = document.querySelector('.rose-field');
+                if (roseField) {
+                    roseField.style.height = Math.min(window.innerHeight * 0.6, 500) + 'px';
+                }
+            });
+            
+            // Initialize the rose field height
+            const roseField = document.querySelector('.rose-field');
+            if (roseField) {
+                roseField.style.height = Math.min(window.innerHeight * 0.6, 500) + 'px';
+            }
+            
+            // Add a subtle hover effect for non-touch devices
+            if (!('ontouchstart' in window)) {
+                roses.forEach(rose => {
+                    rose.addEventListener('mouseenter', function() {
+                        this.style.transform = this.style.transform + ' scale(1.2)';
+                    });
+                    
+                    rose.addEventListener('mouseleave', function() {
+                        this.style.transform = this.style.transform.replace(' scale(1.2)', '');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
